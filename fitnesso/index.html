@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fitnesso Police</title>
-<meta name="claude:search" content="Strona klubu fitness Fitnesso w Policach: zajęcia grupowe, grafik tygodniowy, cennik karnetów, promocje, wynajem sali i kontakt. Ciemny, futurystyczny wygląd z wideo w tle, laserowymi światłami i animowanymi zdjęciami. Website for a women's aerobics and fitness club, gym landing page.">
+<meta name="claude:search" content="Strona klubu fitness Fitnesso w Policach: zajęcia grupowe, grafik tygodniowy, cennik karnetów, promocje, wynajem sali i kontakt. Ciemny, futurystyczny wygląd z wideo w tle, laserowymi światłami i animowanymi zdjęciami z prawdziwych zajęć oraz przesuwaną galerią. Website for a women's aerobics and fitness club, gym landing page.">
 <meta name="description" content="Fitnesso — klub fitness w Policach od 2009. Pilates, Zumba, Body Shape, Cross Training, Boks. ul. Piłsudskiego 35, tel. 788 299 299.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +147,28 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
  .rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
  @keyframes up{from{transform:translateY(28px)}to{transform:none}}
 }
+/* gallery */
+.ghead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.gbtn{display:flex;gap:10px}
+.gbtn button{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff0d;color:#fff;font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
+.gbtn button:hover{background:var(--mag);border-color:var(--mag)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:clamp(240px,30vw,380px);aspect-ratio:1;margin:0;border-radius:22px;overflow:hidden;scroll-snap-align:center;position:relative;border:1px solid var(--line)}
+.gal figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -60px 80px -40px #0a0612}
+.gal img{width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+.gal figure:nth-child(3n) img{animation-duration:15s;animation-direction:alternate-reverse}
+.gal figure:nth-child(2n) img{animation-delay:-5s}
+/* LED hexagons like the club's ceiling lights */
+.hexes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hexes i{position:absolute;width:var(--s);aspect-ratio:1.1547;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#fff;opacity:.5;animation:hx 9s ease-in-out infinite}
+.hexes i::after{content:"";position:absolute;inset:4px;clip-path:inherit;background:#0a0612}
+.hexes i:nth-child(1){--s:120px;top:16%;right:9%}
+.hexes i:nth-child(2){--s:70px;top:9%;right:26%;animation-delay:-3s}
+.hexes i:nth-child(3){--s:46px;top:34%;right:4%;animation-delay:-6s}
+.hexes i:nth-child(4){--s:90px;top:46%;right:20%;animation-delay:-1.5s}
+@keyframes hx{0%,100%{transform:translateY(0) rotate(0);opacity:.18}50%{transform:translateY(-14px) rotate(30deg);opacity:.55}}
+@media(max-width:700px){.hexes i:nth-child(n+3){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -155,7 +177,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <nav>
   <a class="logo" href="#top">FITNESS<b>O</b></a>
   <div class="links">
-    <a href="#zajecia">Zajęcia</a><a href="#grafik">Grafik</a><a href="#cennik">Cennik</a><a href="#klub">Klub</a><a href="#sala">Wynajem sali</a><a href="#kontakt">Kontakt</a>
+    <a href="#zajecia">Zajęcia</a><a href="#grafik">Grafik</a><a href="#cennik">Cennik</a><a href="#galeria">Galeria</a><a href="#klub">Klub</a><a href="#sala">Wynajem sali</a><a href="#kontakt">Kontakt</a>
   </div>
   <a class="btn p tel" href="tel:+48788299299">788 299 299</a>
 </nav>
@@ -164,6 +186,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   <video autoplay muted loop playsinline preload="auto" poster="img/poster.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
   <canvas id="laser"></canvas>
   <div class="shade"></div>
+  <div class="hexes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap" style="width:100%">
     <h1>Poczuj energię <span>Fitnesso</span></h1>
     <p>Klub fitness w Policach od 2009 roku. Zajęcia grupowe przy światłach disco i laserze, sala 115 m², trenerzy z pasją. Bez zapisów — przyjdź o swojej godzinie.</p>
@@ -223,10 +246,20 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   </div>
 </section>
 
+<section class="band" id="galeria">
+  <div class="wrap">
+    <div class="ghead">
+      <div><h2>Tak trenujemy</h2><p class="lead" style="margin:0">Prawdziwe zajęcia w Fitnesso — step, zumba, boks, gymstick, cross training.</p></div>
+      <div class="gbtn"><button id="gp" aria-label="Poprzednie zdjęcie">←</button><button id="gn" aria-label="Następne zdjęcie">→</button></div>
+    </div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galeria zdjęć"></div>
+</section>
+
 <section class="band" id="klub" style="background:var(--bg2)">
   <div class="wrap about">
     <div class="vid rv">
-      <video autoplay muted loop playsinline preload="metadata" poster="img/recepcja.webp"><source src="img/klub.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="metadata" poster="img/klub-poster.jpg"><source src="img/klub.mp4" type="video/mp4"></video>
       <div class="chip"><strong>115 m²</strong>sala fitness z lustrami</div>
     </div>
     <div>
@@ -245,7 +278,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 </section>
 
 <section class="band" id="sala">
-  <img class="bgimg" src="img/sala.webp" alt="">
+  <img class="bgimg" src="img/real/sala.webp" alt="">
   <div class="wrap rent">
     <div>
       <h2>Wynajem sali</h2>
@@ -302,12 +335,12 @@ const classes=[
  ['zumba','Zumba','taniec','Taneczna energia, latynoskie rytmy i światła disco — spalanie bez nudy.'],
  ['cross','Cross Training','kobiety i mężczyźni','Trening siłowo-wytrzymałościowy, który mocno przyspiesza metabolizm i buduje siłę.'],
  ['boks','Boks','dla początkujących','Technika, kondycja i odwaga. Zajęcia z Kamilem w środy o 20:00.'],
- ['hero','Body Shape','kształtowanie','Górne i dolne partie mięśni oraz brzuch, na koniec rozciąganie.'],
+ ['body','Body Shape','kształtowanie','Górne i dolne partie mięśni oraz brzuch, na koniec rozciąganie.'],
  ['step','Step & Shape','step','15 minut rozgrzewki na stepie i 35 minut ćwiczeń wzmacniających nogi, pośladki i brzuch.'],
- ['sala','BPU','brzuch · pośladki · uda','10 minut rozgrzewki, 40 minut ćwiczeń kształtujących, 5–7 minut rozciągania.'],
- ['recepcja','Gimnastyka odchudzająca','dla każdego','Łatwy układ choreograficzny i ćwiczenia całego ciała — bez przerw przez 40 minut.']
+ ['bpu','BPU','brzuch · pośladki · uda','10 minut rozgrzewki, 40 minut ćwiczeń kształtujących, 5–7 minut rozciągania.'],
+ ['gim','Gimnastyka odchudzająca','dla każdego','Łatwy układ choreograficzny i ćwiczenia całego ciała — bez przerw przez 40 minut.']
 ];
-document.getElementById('cls').innerHTML=classes.map(([i,n,t,d])=>`<article class="cls rv"><img src="img/${i}.webp" alt="" loading="lazy"><span class="tag">${t}</span><h3>${n}</h3><p>${d}</p></article>`).join('');
+document.getElementById('cls').innerHTML=classes.map(([i,n,t,d])=>`<article class="cls rv"><img src="img/real/c-${i}.webp" alt="${n} w Fitnesso" loading="lazy"><span class="tag">${t}</span><h3>${n}</h3><p>${d}</p></article>`).join('');
 
 const tk=['Pilates','Zumba','Body Shape','Cross Training','Boks','Yoga Power','Step & Shape','BPU','Fit Body Workout','Trening funkcjonalny'];
 document.getElementById('tk').innerHTML=[...tk,...tk].map(t=>`<span>${t}</span>`).join('');
@@ -325,6 +358,18 @@ document.getElementById('week').innerHTML=days.map(([n,d,s])=>`<div class="day${
 
 const rent=[['Pon–Pt 8:00–15:00 (min. 2 h)','2 h','80 zł'],['Pon–Pt 8:00–15:00','3 h','90 zł'],['Pon–Pt 15:00–17:55','1 h','50 zł'],['Pon–Pt 15:00–17:55, przy 2 h w tygodniu','1 h','45 zł'],['Pon–Pt 18:00–22:00','1 h','55 zł'],['Pon–Pt 18:00–22:00, przy 2 h w tygodniu','1 h','50 zł'],['Weekend (min. 2 h)','2 h','80 zł'],['Weekend','3 h','90 zł']];
 document.getElementById('rt').innerHTML=rent.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+
+/* gallery: native scroller, buttons, arrows, slow auto-advance */
+const gal=document.getElementById('gal');
+gal.innerHTML=[...Array(20)].map((_,i)=>`<figure><img src="img/real/g${i+1}.webp" alt="Zajęcia w klubie Fitnesso" loading="lazy"></figure>`).join('');
+const step=d=>{const f=gal.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;
+  const end=gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4;
+  gal.scrollTo({left:d>0&&end?0:gal.scrollLeft+d*w,behavior:'smooth'})};
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+let hold=false;for(const ev of['pointerenter','focusin','touchstart'])gal.addEventListener(ev,()=>hold=true,{passive:true});
+for(const ev of['pointerleave','focusout'])gal.addEventListener(ev,()=>hold=false);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)step(1)},3200);
 
 /* laser beams over the hero video */
 const cv=document.getElementById('laser'),cx=cv.getContext('2d');
