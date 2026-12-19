@@ -1,6 +1,6 @@
 # MEMORIA DEL PROYECTO (léela primero si la conversación se perdió)
 
-Última actualización: 19 dic 2026.
+Última actualización: 19 dic 2026 (v2 muestra).
 
 ## Quién es el usuario y cómo trabajar con él
 - Habla **español**. No es técnico. Usa un Mac (usuario `elcreador`) con Chrome y la app de escritorio de Claude.
@@ -114,6 +114,16 @@ Cliente: club fitness para mujeres en Police, Polonia. La web vieja es muy simpl
 ### Qué le gustó al usuario
 - "me gusta mucho la pagina".
 - Quiere fotos reales modificadas, cuadradas, con movimiento y muy profesionales.
+
+
+### Versión 2 (muestra, 19 dic 2026) — `fitnesso/v2/`
+- Petición: subpáginas separadas, más contenido, diseño **minimalista**, imágenes **a sangre (de extremo a extremo)**, botones con movimiento, títulos muy profesionales, **fotos en movimiento 3D**.
+- Ejemplos del usuario: awwwards "marketing-saas-3d-website-curated-media" y Studio.909 (webflow, https://studio-909-awwward-site.webflow.io): webs inmersivas 3D. Regla: **solo tomar ideas de movimiento y estilo, no copiar diseños**.
+- Archivos: `v2/index.html` (Start), `v2/zajecia.html` (Zajęcia + grafik), `v2/style.css`, `v2/app.js` (motor de movimiento sin librerías), `v2/img/w*.webp` (fotos reales panorámicas con retoque cinematográfico suave).
+- Efectos: hero con video que se inclina hacia atrás en 3D al hacer scroll (sticky + rotateX) con suelo de rejilla; títulos que entran letra a letra en 3D; texto que se ilumina palabra a palabra; imágenes a sangre con parallax y recorte que se abre; carrusel 3D giratorio de clases (arrastrable); tarjetas apiladas que se inclinan; botones magnéticos con relleno desde el cursor y texto que rueda; tarjetas con inclinación 3D al pasar el ratón; filtros de clases.
+- Paleta: negro #0b0b0d, crema #f3f0ea, un solo acento magenta #ff2e93. Fuentes Unbounded (300/700) + Inter.
+- Artifact de la muestra: slug `ce93e5f3-1850-406d-a37d-bd5834bf53d3`, https://claude.ai/artifact/SWXcDuzsBmHjHRoEg9DnC2 (en el artifact las rutas `../img/` apuntan a `img/` de la raíz).
+- Pendiente: el usuario debe aprobar la muestra; faltan subpáginas Cennik, Galeria, Klub, Wynajem sali, Kontakt. **Logo**: el usuario tiene el logo en la carpeta del Mac "Cliente 1 Allegro"; hay que pedirle que lo arrastre al chat (el Mac no está conectado a la sesión). Mientras tanto el logo es texto.
 
 ### Ideas o pendientes posibles
 - Mostrar la web al cliente.

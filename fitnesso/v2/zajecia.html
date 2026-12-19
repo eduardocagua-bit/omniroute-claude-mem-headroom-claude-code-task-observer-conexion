@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zajęcia — Fitnesso Police</title>
+<meta name="description" content="Zajęcia grupowe w Fitnesso Police: Pilates, Zumba, Cross Training, Boks, Body Shape, Step &amp; Shape, BPU, gimnastyka. Opisy, poziomy, trenerzy i grafik.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.grid7{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.grid7 .day{padding:22px 18px 30px;border-left:1px solid var(--line)}
+.grid7 .day:first-child{border-left:0;padding-left:0}
+.grid7 h4{font:400 14px var(--disp);margin:0 0 20px;color:var(--mute)}
+.grid7 .day.today h4{color:var(--acc)}
+.slot{padding:12px 0;border-top:1px solid var(--line)}
+.slot b{font:400 20px var(--disp);display:block}
+.slot span{font-size:14px;color:#ddd}
+.slot small{display:block;color:var(--mute);font-size:12px}
+@media(max-width:980px){.grid7{grid-template-columns:1fr 1fr}.grid7 .day:nth-child(odd){border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Główna nawigacja">
+  <a class="logo" href="index.html">FITNESS<i>O</i></a>
+  <ul>
+    <li><a href="index.html">Start</a></li>
+    <li><a href="zajecia.html" aria-current="page">Zajęcia</a></li>
+    <li><a href="#grafik">Grafik</a></li>
+    <li><a href="index.html#cennik">Cennik</a></li>
+    <li><a href="index.html#klub">Klub</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a class="btn sm" href="tel:788299299"><span class="roll"><span>Zapisz się</span><span>788 299 299</span></span></a>
+  <button class="burger" aria-expanded="false">MENU</button>
+</nav>
+
+<main>
+<header class="phero">
+  <img src="img/w60.webp" alt="Trening z hantlami w sali Fitnesso">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki"><a href="index.html">Start</a><span>/</span><span>Zajęcia</span></nav>
+    <h1 class="split">Zajęcia</h1>
+  </div>
+</header>
+
+<section class="wrap intro">
+  <h2 class="split">Osiem sposobów, żeby poczuć się lepiej.</h2>
+  <div class="fade">
+    <p>Każde zajęcia trwają 55 minut i prowadzi je doświadczony trener. Nie musisz się zapisywać: przyjdź 10 minut wcześniej, weź wodę i ręcznik, a resztę sprzętu znajdziesz na sali.</p>
+    <p class="muted">Nie wiesz, od czego zacząć? Zadzwoń pod 788 299 299, a pomożemy dobrać zajęcia do Twojej kondycji i celu.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Lista zajęć">
+  <div class="filters" role="group" aria-label="Filtruj zajęcia">
+    <button class="chip" data-f="all" aria-pressed="true">Wszystkie</button>
+    <button class="chip" data-f="cardio" aria-pressed="false">Cardio i taniec</button>
+    <button class="chip" data-f="sila" aria-pressed="false">Siła</button>
+    <button class="chip" data-f="spokoj" aria-pressed="false">Spokój i mobilność</button>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section class="bleed" aria-label="Energia zajęć" style="margin-top:clamp(60px,8vw,120px)">
+  <img src="img/w70.webp" alt="Uczestniczki zajęć cardio w sali Fitnesso" loading="lazy">
+  <div class="cap"><h2 class="split">Bez zapisów. Po prostu przyjdź.</h2></div>
+</section>
+
+<section class="wrap" id="grafik" style="padding-block:clamp(90px,11vw,170px)">
+  <p class="eyebrow">Grafik</p>
+  <h2 class="split" style="font-size:clamp(40px,6.5vw,104px);margin:24px 0 50px">Twój tydzień.</h2>
+  <div class="grid7 fade" id="week"></div>
+  <p class="muted" style="margin-top:26px;font-size:14px">W soboty nie ma zajęć grupowych. Niedzielne zajęcia trwają 1 h 5 min.</p>
+</section>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Fitnesso</h4><p style="max-width:30ch">Klub fitness w Policach. Zajęcia grupowe, trening personalny i wynajem sali.</p></div>
+      <div><h4>Strony</h4><a href="index.html">Start</a><a href="zajecia.html">Zajęcia</a><a href="#grafik">Grafik</a><a href="index.html#cennik">Cennik</a></div>
+      <div><h4>Kontakt</h4><a href="tel:788299299">788 299 299</a><a href="mailto:klub@fitnesso.pl">klub@fitnesso.pl</a><p>ul. Piłsudskiego 35<br>72-010 Police</p></div>
+      <div><h4>Godziny</h4><p>Codziennie 9:00–22:00</p><a href="https://www.facebook.com/KLUB.FITNESSO" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="word" aria-hidden="true">FITNESSO</div>
+    <div class="legal"><span>© <span data-year></span> Fitnesso Police</span><span>Projekt: wersja 2 (podgląd)</span></div>
+  </div>
+</footer>
+
+<script>
+const C=[
+ {id:'pilates',n:'Pilates',cat:'spokoj',tag:'Spokój i mobilność',lvl:1,int:2,who:'Adrian',when:'pon 20:00 · wt 9:00',
+  d:'Precyzyjne, spokojne ćwiczenia wzmacniające mięśnie głębokie, brzuch i plecy. Uczysz się oddychać, stabilizować kręgosłup i poprawiasz postawę.',
+  d2:'Idealne na start, po urazach i dla każdego, kto dużo siedzi.'},
+ {id:'zumba',n:'Zumba',cat:'cardio',tag:'Cardio i taniec',lvl:1,int:4,who:'Kasia / Alicja',when:'wt 19:00',
+  d:'Taneczna godzina do latynoskich i popowych rytmów. Proste kroki, dużo śmiechu i spalanie kalorii, którego nawet nie zauważysz.',
+  d2:'Nie trzeba umieć tańczyć — wystarczy chęć do zabawy.'},
+ {id:'cross',n:'Cross Training',cat:'sila',tag:'Siła',lvl:3,int:5,who:'Adrian',when:'wt 20:00 · czw 18:00',
+  d:'Intensywny trening obwodowy: kettle, piłki, liny i ćwiczenia z ciężarem ciała. Budujesz siłę, wytrzymałość i sprawność w jednym.',
+  d2:'Dla osób, które lubią wyzwania i mierzalne postępy.'},
+ {id:'boks',n:'Boks',cat:'sila',tag:'Siła',lvl:2,int:5,who:'Kamil',when:'śr 20:00',
+  d:'Technika ciosów, praca nóg i tarcze w parach. Świetny sposób na stres, koordynację i kondycję — bez sparingów i kontaktu.',
+  d2:'Z kartą sportową dopłata 15 zł.'},
+ {id:'body',n:'Body Shape',cat:'sila',tag:'Siła',lvl:2,int:3,who:'Adrian · Ewa / Alicja',when:'pon 18:00 · nd 10:00',
+  d:'Modelowanie całej sylwetki z hantlami, gumami i stepem. Pracujesz nad pośladkami, nogami, brzuchem i ramionami w spokojnym tempie.',
+  d2:'Klasyka Fitnesso — najlepszy wybór na początek przygody z siłą.'},
+ {id:'step',n:'Step & Shape',cat:'cardio',tag:'Cardio i taniec',lvl:2,int:4,who:'Adrian',when:'czw 19:00',
+  d:'Pierwsza połowa to choreografia na stepie, druga — wzmacnianie. Poprawia kondycję, koordynację i jędrność nóg.',
+  d2:'Kroki uczymy stopniowo, więc szybko złapiesz rytm.'},
+ {id:'bpu',n:'BPU',cat:'sila',tag:'Siła',lvl:1,int:3,who:'Ewa · Alicja',when:'śr 18:00 · pt 18:00',
+  d:'Brzuch, pośladki, uda. Skoncentrowany trening na najczęściej wybierane partie, z elementami rozciągania na koniec.',
+  d2:'Dobry wybór po pracy — konkretnie i bez skakania.'},
+ {id:'gim',n:'Gimnastyka odchudzająca',cat:'cardio',tag:'Cardio i taniec',lvl:1,int:3,who:'Adrian',when:'pon 19:00',
+  d:'Połączenie ćwiczeń aerobowych i wzmacniających, które przyspiesza metabolizm. Tempo dopasowane do grupy.',
+  d2:'Dla osób, które chcą schudnąć zdrowo i regularnie.'},
+];
+const L=['Początkujący','Średni','Zaawansowany'];
+const dots=n=>'<span class="dots" aria-label="'+n+' z 5">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
+document.getElementById('list').innerHTML=C.map((c,i)=>`
+<article class="cls" id="${c.id}" data-cat="${c.cat}">
+  <span class="num">${String(i+1).padStart(2,'0')}</span>
+  <div class="tilt"><div class="card"><img src="../img/real/c-${c.id}.webp" alt="Zajęcia ${c.n} w Fitnesso" loading="lazy"></div></div>
+  <div class="body fade">
+    <span class="tag">${c.tag}</span>
+    <h3>${c.n}</h3>
+    <p>${c.d}</p><p class="muted">${c.d2}</p>
+    <dl class="meta">
+      <div><dt>Czas</dt><dd>55 minut</dd></div>
+      <div><dt>Poziom</dt><dd>${L[c.lvl-1]}</dd></div>
+      <div><dt>Intensywność</dt><dd>${dots(c.int)}</dd></div>
+      <div><dt>Trener</dt><dd>${c.who}</dd></div>
+      <div style="grid-column:1/-1"><dt>Kiedy</dt><dd>${c.when}</dd></div>
+    </dl>
+    <a class="btn sm" href="#grafik"><span class="roll"><span>Zobacz w grafiku</span><span>Zobacz w grafiku</span></span></a>
+  </div>
+</article>`).join('');
+const W=[['Poniedziałek',[['18:00','Body Shape','Adrian'],['19:00','Gim. odchudzająca','Adrian'],['20:00','Pilates','Adrian']]],
+['Wtorek',[['9:00','Pilates','Adrian'],['18:00','Fit Body Workout','Beata'],['19:00','Zumba','Kasia / Alicja'],['20:00','Cross Training','Adrian']]],
+['Środa',[['18:00','BPU','Ewa'],['19:00','Yoga Power','Ewa'],['20:00','Boks','Kamil']]],
+['Czwartek',[['9:00','Trening funkcjonalny','Adrian'],['18:00','Cross','Adrian'],['19:00','Step & Shape','Adrian'],['20:00','Trening funkcjonalny','Adrian']]],
+['Piątek',[['18:00','BPU','Alicja']]],
+['Niedziela',[['10:00','Body Shape','Ewa / Alicja']]]];
+const today=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'][new Date().getDay()];
+document.getElementById('week').innerHTML=W.map(([d,s])=>`<div class="day${d===today?' today':''}"><h4>${d}${d===today?' · dziś':''}</h4>${s.map(([t,n,w])=>`<div class="slot"><b>${t}</b><span>${n}</span><small>${w}</small></div>`).join('')}</div>`).join('');
+</script>
+<script src="app.js"></script>
+</body>
+</html>
