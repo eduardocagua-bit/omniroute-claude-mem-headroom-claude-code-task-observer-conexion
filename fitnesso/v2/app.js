@@ -108,7 +108,7 @@
 
     if (hero) {
       const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--p', RM ? 0 : clamp(-r.top / (r.height - vh)).toFixed(4));
+      hero.style.setProperty('--p', RM ? 0 : clamp(-r.top / r.height).toFixed(4));
     }
     $('.bleed').forEach(b => {
       const r = b.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
